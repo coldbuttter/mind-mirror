@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind Mirror — 감정·관계 리플렉션</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+  <div class="bg-gradient"></div>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🪞</span>
+        <div>
+          <h1>Mind Mirror</h1>
+          <p class="tagline">오늘의 마음을 따뜻하게 돌아보는 감정·관계 리플렉션</p>
+        </div>
+      </div>
+    </header>
+
+    <div id="config-banner" class="config-banner hidden">
+      <strong>⚠️ OpenAI API 키가 설정되지 않았습니다.</strong>
+      <p>
+        <code>.env</code> 파일에 아직 <code>sk-your-key-here</code> 예시 값이 남아 있거나, 저장이 다른 파일로 된 경우가 많습니다.
+      </p>
+      <p>
+        PowerShell에서 <code>.\set-api-key.ps1</code> 실행을 권장합니다.
+        또는 메모장으로 열 때: <code>notepad C:\Users\user\Projects\mind-mirror\.env</code>
+      </p>
+      <p>
+        키 발급: <a href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">OpenAI API Keys</a>
+        · 저장 후 서버 재시작(<code>Ctrl+C</code> → <code>py run.py</code>) 필수
+      </p>
+    </div>
+
+    <main class="main-grid">
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <h2>오늘의 기록</h2>
+          <p>가벼운 일기, 하루의 사건, 마음에 남은 대화를 자유롭게 적어 주세요.</p>
+        </div>
+        <textarea
+          id="diary"
+          placeholder="예: 오늘 회의에서 상사가 제 의견을 끊었을 때 많이 속상했어요. 집에 와서도 계속 생각이 나고, 내가 너무 예민한 건 아닌지 스스로 탓하게 됐어요..."
+          rows="14"
+        ></textarea>
+        <div class="input-footer">
+          <span id="char-count" class="char-count">0 / 8000</span>
+          <button id="submit-btn" type="button" class="btn-primary">
+            <span class="btn-label">리플렉션 시작</span>
+            <span class="btn-spinner hidden"></span>
+          </button>
+        </div>
+        <p id="error-msg" class="error-msg hidden"></p>
+      </section>
+
+      <section class="panel output-panel">
+        <div class="panel-header">
+          <h2>분석 리포트</h2>
+          <p>심리적 통찰과 관계 패턴 분석이 담긴 나만의 리플렉션 카드</p>
+        </div>
+        <div id="report-placeholder" class="report-placeholder">
+          <div class="placeholder-icon">✨</div>
+          <p>일기를 작성하고 <strong>리플렉션 시작</strong>을 누르면<br />6가지 관점의 분석 리포트가 생성됩니다.</p>
+          <ul class="feature-list">
+            <li>감사 리플렉션 &amp; 감정 분석</li>
+            <li>관계 패턴 · 대화 복기</li>
+            <li>트리거 추적 · 다음 행동 가이드</li>
+          </ul>
+        </div>
+        <article id="report" class="report markdown-body hidden"></article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Mind Mirror는 전문 상담을 대체하지 않습니다. 깊은 고통이 지속된다면 전문가의 도움을 받으세요.</p>
+    </footer>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
